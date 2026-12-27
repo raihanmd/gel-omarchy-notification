@@ -1,10 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "raihanmd.notifications",
-  "name": "My Notifications",
-  "version": "2.0.0",
-  "author": "Omarchy",
-  "description": "Notification daemon: grouped stacks, inline actions, Do Not Disturb, and history",
+  "name": "Aurora Notifications",
+  "version": "1.0.0",
+  "author": "raihanmd",
+  "license": "MIT",
+  "description": "Gradient notification cards: aurora-style surface, soft top-left bloom, theme-aware rim light, and a palette you can retint from shell.toml. Text switches to black on light cards automatically. Upstream behaviour intact: grouped stacks, inline actions, Do Not Disturb, history.",
   "kinds": [
     "service"
   ],
@@ -14,6 +15,5 @@
   },
   "omarchy": {
     "clonedFrom": "omarchy.notifications"
-  },
-  "license": "MIT"
+  }
 }
