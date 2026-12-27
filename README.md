@@ -1,40 +1,30 @@
-# Aurora Notifications
+# Gel Notifications
 
-![Aurora notifications card preview](preview.png)
+![Gel notification cards](preview.png)
 
-A gradient notification card for Omarchy. The surface is an aurora-style
-two-stop gradient with a soft bloom in the top-left corner and a rim light
-along the top and left edges, drawn in your theme's own colors or any palette
-you pick.
-
-Everything else is upstream behaviour, unchanged: grouped stacks, inline
-actions on hover, Do Not Disturb, notification history, markup, and icon
-detection.
+Notification cards for Omarchy with a gel surface: a vertical gradient, a gloss
+highlight in the top-left corner, and a darker underside that reads as volume.
+The rest of the daemon is upstream — grouped stacks, inline actions, Do Not
+Disturb, history, markup, icon detection.
 
 ## Install
 
 ```bash
-omarchy plugin add https://github.com/raihanmd/cool-notification.git --enable
+omarchy plugin add https://github.com/raihanmd/gel-omarchy-notification.git --enable
 ```
 
-Restart the shell once if the stock notification daemon keeps the seat:
+If the stock notification daemon keeps the seat, restart the shell once:
 
 ```bash
 omarchy-restart-shell
 ```
 
-While enabled it takes over from `omarchy.notifications`, which Omarchy
-disables for you (recorded in `disabledPlugins`). Disabling it puts the stock
-card back.
-
-## Usage
-
-Nothing to configure. Send a notification and the card appears as usual.
+The plugin declares `omarchy.clonedFrom: omarchy.notifications`, so enabling it
+disables the stock daemon for you and disabling it brings it back.
 
 ## Colors
 
-The card surface reads six keys from the `[notifications]` section of
-`~/.config/omarchy/shell.toml`:
+Six keys under `[notifications]` in `~/.config/omarchy/shell.toml`:
 
 ```toml
 [notifications]
@@ -46,29 +36,64 @@ card-border   = "#4c168c"
 card-rim      = "#ffffff"
 ```
 
-That file is watched, so the next notification shows the new colors without a
-restart. Leave a key out to keep its default.
+The file is watched, so the next notification uses the new values with no
+restart. Omit a key to keep its default.
 
 | Key | Default | Controls |
 | --- | --- | --- |
 | `card-top` | `#963cf0` | Top of the surface gradient |
 | `card-bottom` | `#6618c5` | Bottom of the surface gradient |
-| `card-glow` | `#f3d8ff` | Bloom color in the top-left corner |
-| `card-glow-mid` | `#dfb5ff` | Middle stop of the bloom falloff |
-| `card-border` | `#4c168c` | Card outline |
-| `card-rim` | `#ffffff` | Rim light on the top and left edges |
+| `card-glow` | `#f3d8ff` | Gloss highlight, top-left |
+| `card-glow-mid` | `#dfb5ff` | Middle stop of the highlight falloff |
+| `card-border` | `#4c168c` | Card outline, darker than the surface |
+| `card-rim` | `#ffffff` | Rim light along the top and left edges |
 
-Values accept hex (`#rrggbb` or `#rrggbbaa`), `rgb()`/`rgba()`, or a theme
-token name such as `accent`, `urgent`, or `foreground`.
+Values accept hex (`#rrggbb`, `#rrggbbaa`), `rgb()`/`rgba()`, or a theme token
+name such as `accent`, `urgent`, or `foreground`.
 
-### Text ink
+### Palettes
 
-Text picks its own color per card: a bright surface gets near-black ink, a dark
-surface keeps the theme's light notification text. The choice is made on
-contrast against the gradient midpoint, so light palettes stay readable with no
-extra setup.
+Burgundy:
 
-Pin any role when you want a specific look instead:
+```toml
+[notifications]
+card-top      = "#8a2338"
+card-bottom   = "#4a0f1f"
+card-glow     = "#f6d3da"
+card-glow-mid = "#d99aa8"
+card-border   = "#2e0812"
+```
+
+Silver:
+
+```toml
+[notifications]
+card-top      = "#eef1f6"
+card-bottom   = "#b7bfcd"
+card-glow     = "#ffffff"
+card-glow-mid = "#f6f8fc"
+card-border   = "#8d97a8"
+```
+
+Orange:
+
+```toml
+[notifications]
+card-top      = "#ff8a3d"
+card-bottom   = "#d94f00"
+card-glow     = "#ffe4c9"
+card-glow-mid = "#ffc79b"
+card-border   = "#8f3200"
+```
+
+### Text
+
+Ink is chosen per card: a bright surface gets near-black text, a dark surface
+keeps the theme's light notification text. The decision is a contrast check
+against the gradient midpoint, so pale palettes stay readable with no extra
+configuration.
+
+Pin any text role instead:
 
 ```toml
 [notifications]
@@ -79,54 +104,23 @@ card-accent = "#2563eb"   # links, key hints, normal-urgency accent
 card-urgent = "#dc2626"   # critical-urgency accent
 ```
 
-### Example palettes
+### Defaults
 
-```toml
-# Orange
-[notifications]
-card-top      = "#fb923c"
-card-bottom   = "#ea580c"
-card-glow     = "#ffedd5"
-card-glow-mid = "#fed7aa"
-card-border   = "#9a3412"
-```
-
-```toml
-# Green
-[notifications]
-card-top      = "#10b981"
-card-bottom   = "#047857"
-card-glow     = "#d1fae5"
-card-glow-mid = "#6ee7b7"
-card-border   = "#065f46"
-```
-
-```toml
-# Light, text switches to black automatically
-[notifications]
-card-top      = "#f8fafc"
-card-bottom   = "#e2e8f0"
-card-glow     = "#ffffff"
-card-glow-mid = "#ffffff"
-card-border   = "#cbd5e1"
-```
-
-### Change the built-in defaults
-
-Edit the fallback values in [`CardPalette.qml`](CardPalette.qml) and run
-`omarchy-restart-shell`. To change bloom or rim opacity instead of hue, adjust
-the `Commons.Util.alpha(...)` stops in [`Toast.qml`](Toast.qml).
+The fallback values live in [`CardPalette.qml`](CardPalette.qml). Edit them and
+run `omarchy-restart-shell`. The gloss and rim opacity are the
+`Commons.Util.alpha(...)` stops in [`Toast.qml`](Toast.qml); change those to
+make the highlight stronger or softer.
 
 ## Dependencies
 
-None. Pure QML running inside `omarchy-shell`; no extra process, binary,
-package, or network access.
+None. QML running inside `omarchy-shell` — no second process, no packages, no
+network access.
 
 ## Files
 
-- `CardPalette.qml` — surface colors, automatic contrast ink, `shell.toml`
+- `CardPalette.qml` — surface colors, contrast-based ink, `shell.toml`
   overrides.
-- `Toast.qml` — notification card rendering.
+- `Toast.qml` — card rendering.
 - `DeedButton.qml` — inline action buttons.
 - `Service.qml`, `Store.js`, `Markup.js`, `Detect.js`, `Delivery.js`,
   `Icons.js`, `Layout.js`, `Security.js` — upstream notification daemon.
@@ -137,16 +131,16 @@ package, or network access.
 omarchy plugin disable raihanmd.notifications
 ```
 
-That restores `omarchy.notifications`. To delete the plugin files too:
+That restores `omarchy.notifications`. To delete the files as well:
 
 ```bash
 omarchy plugin remove raihanmd.notifications --yes
 ```
 
-Your `shell.toml` is only read, never written, so any color keys you added stay
-behind and are simply ignored once the plugin is gone.
+`shell.toml` is read, never written, so color keys you added stay in the file
+and are simply ignored once the plugin is gone.
 
 ## License
 
-MIT. Based on Omarchy's built-in `omarchy.notifications` plugin
+MIT. Derived from Omarchy's built-in `omarchy.notifications`
 (<https://github.com/omacom/omarchy>), MIT licensed.

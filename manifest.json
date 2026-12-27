@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "raihanmd.notifications",
-  "name": "Aurora Notifications",
+  "name": "Gel Notifications",
   "version": "1.0.0",
   "author": "raihanmd",
   "license": "MIT",
-  "description": "Gradient notification cards: aurora-style surface, soft top-left bloom, theme-aware rim light, and a palette you can retint from shell.toml. Text switches to black on light cards automatically. Upstream behaviour intact: grouped stacks, inline actions, Do Not Disturb, history.",
+  "description": "Notification cards with a gel surface: vertical gradient, gloss highlight in the top-left, darker underside. Six colors configurable from shell.toml, and text ink switches to black on light cards by contrast. Upstream behaviour intact: grouped stacks, inline actions, Do Not Disturb, history.",
   "kinds": [
     "service"
   ],
